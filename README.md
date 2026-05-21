@@ -1,36 +1,97 @@
+# MyVensim — BCC322 Engenharia de Software I
 
-Trabalho Engenharia de Software I (BCC322)  
 Framework C++ para simulações baseadas na Teoria Geral de Sistemas.
 
 Uma API em C++ que permite simular modelos de Dinâmica de Sistemas, onde:
 
-Sistemas: (estoques) acumulam energia ou matéria
-Fluxos: transportam essa energia entre os sistemas
-Simulador: executa o modelo passo a passo no tempo
+- **Sistemas** (estoques): acumulam energia ou matéria
+- **Fluxos**: transportam essa energia entre os sistemas
+- **Simulador**: executa o modelo passo a passo no tempo
 
-Pré-requisitos
+---
+
+## Pré-requisitos
 
 Ter o compilador `g++` instalado. No Linux (Ubuntu/Debian):
-sudo apt update && sudo apt install g++ -y
 
-Como compilar e rodar os testes
+```bash
+sudo apt update && sudo apt install g++ make -y
+```
 
-Passo 1 — Entre na pasta myvensim
+---
 
+## Como rodar
 
-Passo 2 — Compile e rode tudo de uma vez:
-g++ -o bin/funcional tests/funcional/main.cpp tests/funcional/funcional_tests.cpp
-./bin/funcional
+**Passo 1 — Entre na pasta myvensim:**
 
-Saída esperada para cada teste:
-✓ PASSOU
+```bash
+cd myvensim
+```
 
+### Com Makefile (recomendado)
 
+Compilar tudo de uma vez:
+```bash
+make
+```
 
-RODANDO O MAIN DO SRC:
-g++ -o bin/myvensim src/main.cpp
+Rodar todos os testes:
+```bash
+make test
+```
+
+Rodar só o main:
+```bash
 ./bin/myvensim
+```
 
-RODANDO OS UNIT TESTS 
-g++ -o bin/unit tests/unit/main.cpp tests/unit/unit_tests.cpp
+Limpar os binários gerados:
+```bash
+make clean
+```
+
+---
+
+### Sem Makefile (manual)
+
+**Main:**
+```bash
+g++ -std=c++11 -o bin/myvensim src/main.cpp
+./bin/myvensim
+```
+
+**Testes unitários:**
+```bash
+g++ -std=c++11 -o bin/unit tests/unit/main.cpp tests/unit/unit_tests.cpp
 ./bin/unit
+```
+
+**Testes funcionais:**
+```bash
+g++ -std=c++11 -o bin/funcional tests/funcional/main.cpp tests/funcional/funcional_tests.cpp
+./bin/funcional
+```
+
+---
+
+## Saída esperada
+
+```
+=== Teste Unitario Sistema ===
+PASSOU
+
+=== Teste Unitario Fluxo ===
+PASSOU
+
+=== Teste Unitario Simulador ===
+PASSOU
+
+=== TESTE 1: Modelo Exponencial ===
+PASSOU
+
+=== TESTE 2: Modelo Logistico ===
+PASSOU
+
+=== TESTE 3: Rede Q ===
+PASSOU
+```
